@@ -1,753 +1,656 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>ഹിമായത്തുൽ ഇസ്ലാം മദ്രസ | ഇസ്ലാമിക് ക്വിസ്</title>
-  <!-- Font Awesome Icons (v6 free) -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <!-- Google Fonts: Inter + traditional touch -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>سور من القارعة إلى الناس - للأطفال</title>
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-    body {
-      background: linear-gradient(145deg, #0a2e3f 0%, #0b4f6c 100%);
-      min-height: 100vh;
-      padding: 20px;
-      position: relative;
-    }
+  body {
+    background: linear-gradient(145deg, #f0f4f0 0%, #e2e8da 100%);
+    font-family: 'Scheherazade New', 'Cairo', serif;
+    min-height: 100vh;
+    direction: rtl;
+    padding-bottom: 50px;
+  }
 
-    /* loading overlay */
-    .loading-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(4px);
-      z-index: 1000;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      visibility: hidden;
-      opacity: 0;
-      transition: 0.2s;
-    }
-    .loading-overlay.active {
-      visibility: visible;
-      opacity: 1;
-    }
-    .spinner {
-      background: white;
-      padding: 25px 40px;
-      border-radius: 60px;
-      display: flex;
-      gap: 20px;
-      align-items: center;
-      box-shadow: 0 20px 35px rgba(0,0,0,0.3);
-      font-weight: bold;
-      color: #1e4663;
-    }
-    .spinner i {
-      font-size: 32px;
-      animation: spin 0.8s linear infinite;
-    }
-    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
 
-    /* main container */
-    .quiz-container {
-      max-width: 1450px;
-      margin: 0 auto;
-      background: rgba(255,255,240,0.08);
-      backdrop-filter: blur(2px);
-      border-radius: 48px;
-      padding: 18px 24px 28px;
-      box-shadow: 0 30px 45px rgba(0,0,0,0.25);
-    }
+  .app-header {
+    background: #ffffffcc;
+    backdrop-filter: blur(4px);
+    border-radius: 50px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid #c8dbc0;
+  }
 
-    /* madrasa header area */
-    .institute-header {
-      background: linear-gradient(120deg, #fef9e6, #fff5e0);
-      border-radius: 32px;
-      padding: 16px 25px;
-      margin-bottom: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.1);
-      border-left: 8px solid #d4a373;
-    }
-    .madrasa-name {
-      font-size: 1.5rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #b4652c, #e09d32);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      letter-spacing: -0.3px;
-    }
-    .teacher-name {
-      background: #2c3e50;
-      padding: 6px 18px;
-      border-radius: 50px;
-      color: #ffddb0;
-      font-weight: 500;
-      font-size: 0.9rem;
-    }
-    .teacher-name i {
-      margin-right: 6px;
-    }
+  .app-title {
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    font-weight: 800;
+    color: #2c6e2c;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .app-title span {
+    font-family: 'Scheherazade New', serif;
+  }
 
-    /* scoreboard premium style */
-    .scoreboard {
-      background: white;
-      border-radius: 32px;
-      padding: 18px 22px;
-      margin-bottom: 28px;
-      box-shadow: 0 12px 24px rgba(0,0,0,0.1);
-      transition: all 0.2s;
-    }
-    .scoreboard h2 {
-      font-size: 1.4rem;
-      color: #1e2f3e;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-      border-left: 6px solid #f4a261;
-      padding-left: 18px;
-    }
-    .students-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: flex-start;
-      max-height: 130px;
-      overflow-y: auto;
-      padding: 6px 4px;
-    }
-    .student-card {
-      background: #f8fafc;
-      border-radius: 60px;
-      padding: 8px 18px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-      transition: all 0.2s;
-      font-weight: 600;
-      border: 1px solid #e2edf2;
-    }
-    .student-card:hover {
-      transform: translateY(-2px);
-      background: #fff4e6;
-    }
-    .student-score {
-      background: #f4a261;
-      color: white;
-      border-radius: 40px;
-      padding: 4px 14px;
-      font-size: 1rem;
-      font-weight: bold;
-    }
+  .surah-selector {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    background: white;
+    padding: 16px 12px;
+    border-radius: 60px;
+    border: 1px solid #d4e0ca;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
 
-    /* quiz main card */
-    .quiz-main {
-      background: white;
-      border-radius: 38px;
-      padding: 32px 30px;
-      box-shadow: 0 20px 35px rgba(0,0,0,0.2);
-    }
-    .question-area {
-      text-align: center;
-      margin-bottom: 35px;
-    }
-    .q-text {
-      font-size: 1.85rem;
-      font-weight: 700;
-      color: #1e4663;
-      background: #eff6ff;
-      display: inline-block;
-      padding: 22px 40px;
-      border-radius: 80px;
-      line-height: 1.4;
-      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
-      max-width: 100%;
-      word-break: break-word;
-    }
+  .surah-btn {
+    font-family: 'Cairo', sans-serif;
+    background: #eef5ea;
+    border: 2px solid transparent;
+    padding: 6px 16px;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #3a6a3a;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-width: 60px;
+  }
+  .surah-btn:hover {
+    background: #dce8d4;
+    transform: scale(1.02);
+  }
+  .surah-btn.active {
+    background: #2c6e2c;
+    color: white;
+    border-color: #2c6e2c;
+    box-shadow: 0 4px 12px rgba(44, 110, 44, 0.3);
+  }
 
-    /* options area */
-    .options-area {
-      background: #f8f3e8;
-      border-radius: 32px;
-      padding: 20px 25px;
-      margin: 20px 0 15px;
-      display: none;
-      border: 1px solid #ffe0b5;
-    }
-    .options-area.show-options {
-      display: block;
-      animation: fadeSlide 0.25s ease;
-    }
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px);}
-      to { opacity: 1; transform: translateY(0);}
-    }
-    .options-title {
-      font-weight: 700;
-      margin-bottom: 18px;
-      color: #b5651e;
-      font-size: 1.1rem;
-    }
-    .opt-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      justify-content: center;
-    }
-    .opt-btn {
-      background: white;
-      border: 1.5px solid #d9c8b2;
-      padding: 12px 26px;
-      border-radius: 60px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
-      font-size: 0.9rem;
-    }
-    .opt-btn:hover {
-      background: #f4a26120;
-      border-color: #f4a261;
-      transform: scale(0.97);
-    }
+  .surah-note {
+    background: white;
+    border-radius: 60px;
+    padding: 8px 18px;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #4a7a2e;
+    margin-bottom: 20px;
+    border-right: 4px solid #5a9e3e;
+    font-family: 'Cairo', sans-serif;
+  }
 
-    /* action icons premium */
-    .action-icons {
-      display: flex;
-      justify-content: center;
-      gap: 35px;
-      margin: 35px 0 25px;
-    }
-    .icon-circle {
-      background: #2c3e50;
-      width: 88px;
-      height: 88px;
-      border-radius: 70px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      cursor: pointer;
-      transition: all 0.2s;
-      box-shadow: 0 10px 18px rgba(0,0,0,0.12);
-    }
-    .icon-circle i { font-size: 34px; margin-bottom: 6px; }
-    .icon-circle span { font-size: 12px; font-weight: 600; letter-spacing: 0.5px; }
-    .icon-circle:active { transform: scale(0.94); }
-    .icon-circle:nth-child(1) { background: #2a6f8f; }
-    .icon-circle:nth-child(2) { background: #e67e22; }
-    .icon-circle:nth-child(3) { background: #249c8c; }
+  .audio-section {
+    background: #ffffff;
+    border-radius: 60px;
+    padding: 10px 20px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    border: 1px solid #c8dbbc;
+  }
 
-    /* answer modal (great design) */
-    .answer-modal {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.75);
-      backdrop-filter: blur(6px);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 500;
-      visibility: hidden;
-      opacity: 0;
-      transition: 0.2s;
-    }
-    .answer-modal.active {
-      visibility: visible;
-      opacity: 1;
-    }
-    .answer-card {
-      background: #fffaf0;
-      max-width: 90%;
-      width: 550px;
-      border-radius: 48px;
-      padding: 32px 30px;
-      text-align: center;
-      box-shadow: 0 35px 50px rgba(0,0,0,0.3);
-      border-top: 10px solid #f4a261;
-    }
-    .answer-card i {
-      font-size: 48px;
-      color: #f4a261;
-      margin-bottom: 18px;
-    }
-    .answer-card h3 {
-      font-size: 1.8rem;
-      margin-bottom: 18px;
-      color: #2d3e50;
-    }
-    .answer-text {
-      background: #eef2ff;
-      padding: 20px;
-      border-radius: 38px;
-      font-size: 1.1rem;
-      font-weight: 500;
-      color: #1f4a6e;
-      margin-bottom: 20px;
-      word-break: break-word;
-      line-height: 1.5;
-    }
-    .close-answer-btn {
-      background: #f4a261;
-      border: none;
-      padding: 12px 32px;
-      border-radius: 60px;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 1rem;
-    }
+  .play-button {
+    background: #2c6e2c;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 6px 12px rgba(44, 110, 44, 0.25);
+    border: none;
+    font-size: 1.6rem;
+    color: white;
+  }
+  .play-button:hover {
+    background: #1e551e;
+    transform: scale(1.02);
+  }
+  .play-button:active {
+    transform: scale(0.96);
+  }
 
-    /* mark panel (improved) */
-    .mark-panel {
-      background: #fffaf1;
-      padding: 24px;
-      border-radius: 36px;
-      margin-top: 25px;
-      border: 1px solid #ffdebc;
-      display: none;
-      box-shadow: 0 12px 20px rgba(0,0,0,0.05);
-    }
-    .mark-panel.show {
-      display: block;
-      animation: fadeSlide 0.2s ease;
-    }
-    .student-check-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      max-height: 240px;
-      overflow-y: auto;
-      padding: 10px 5px;
-    }
-    .stu-check-item {
-      background: #fef0e2;
-      padding: 10px 18px;
-      border-radius: 60px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 500;
-    }
-    .assign-btn {
-      background: #e67e22;
-      border: none;
-      color: white;
-      padding: 14px 28px;
-      border-radius: 60px;
-      font-weight: bold;
-      margin-top: 20px;
-      cursor: pointer;
-      width: 100%;
-      font-size: 1rem;
-    }
-    .close-mark {
-      background: none;
-      border: none;
-      font-size: 26px;
-      cursor: pointer;
-    }
+  .audio-status {
+    flex: 1;
+    text-align: center;
+  }
+  .status-text {
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4a7a2e;
+  }
+  .progress-bar-bg {
+    background: #e0e8d8;
+    height: 5px;
+    border-radius: 8px;
+    margin-top: 6px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: #5a9e3e;
+    width: 0%;
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.2s linear;
+  }
 
-    .question-counter {
-      text-align: center;
-      margin-top: 15px;
-      font-weight: 600;
-      background: #f1f5f9;
-      display: inline-block;
-      width: auto;
-      padding: 6px 20px;
-      border-radius: 60px;
-      color: #1f6392;
-    }
+  .verses-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
 
-    .settings-icon {
-      position: fixed;
-      bottom: 25px;
-      right: 25px;
-      background: #1e4663;
-      width: 56px;
-      height: 56px;
-      border-radius: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 28px;
-      cursor: pointer;
-      z-index: 200;
-      transition: 0.2s;
-    }
-    .settings-modal {
-      position: fixed;
-      bottom: 95px;
-      right: 25px;
-      background: white;
-      padding: 22px;
-      border-radius: 32px;
-      width: 290px;
-      display: none;
-      z-index: 210;
-      box-shadow: 0 20px 30px rgba(0,0,0,0.2);
-    }
-    .settings-modal.show {
-      display: block;
-    }
-    .toggle-switch {
-      display: flex;
-      justify-content: space-between;
-      margin: 18px 0;
-    }
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 54px;
-      height: 28px;
-    }
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: #ccc;
-      border-radius: 34px;
-      transition: 0.3s;
-    }
-    .slider:before {
-      position: absolute;
-      content: "";
-      height: 22px;
-      width: 22px;
-      left: 3px;
-      bottom: 3px;
-      background-color: white;
-      transition: 0.3s;
-      border-radius: 50%;
-    }
-    input:checked + .slider {
-      background-color: #f4a261;
-    }
-    input:checked + .slider:before {
-      transform: translateX(26px);
-    }
-    @media (max-width: 700px) {
-      .q-text { font-size: 1.2rem; padding: 14px 18px; }
-      .icon-circle { width: 70px; height: 70px; }
-      .icon-circle i { font-size: 26px; }
-      .institute-header { flex-direction: column; gap: 10px; }
-    }
-  </style>
+  .verse-item {
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 18px 22px;
+    transition: all 0.2s ease;
+    border: 1px solid #d4e0ca;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  }
+  .verse-item.active {
+    background: #f6ffed;
+    border-right: 6px solid #5a9e3e;
+    box-shadow: 0 10px 20px -10px rgba(60, 100, 30, 0.12);
+    transform: translateY(-1px);
+  }
+
+  .verse-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 8px;
+    border-bottom: 1px dashed #d4e0ca;
+    padding-bottom: 6px;
+  }
+  .verse-num {
+    font-family: 'Cairo', monospace;
+    font-weight: 800;
+    background: #eff5e8;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 40px;
+    font-size: 1rem;
+    color: #2c6e2c;
+    border: 1px solid #c0d8b0;
+    flex-shrink: 0;
+  }
+  .arabic-text {
+    font-size: clamp(1.3rem, 4.5vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.6;
+    color: #2c2418;
+    flex: 1;
+    text-align: right;
+    word-break: break-word;
+  }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 34px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.75rem;
+    color: #8ba87a;
+    border-top: 1px solid #d4e0ca;
+    padding-top: 20px;
+  }
+
+  @media (max-width: 520px) {
+    .verse-item { padding: 14px 16px; }
+    .verse-num { width: 34px; height: 34px; font-size: 0.85rem; }
+    .audio-section { gap: 12px; }
+    .surah-btn { font-size: 0.75rem; padding: 4px 12px; min-width: 48px; }
+  }
+</style>
 </head>
 <body>
-<div class="loading-overlay" id="loadingOverlay">
-  <div class="spinner"><i class="fas fa-spinner"></i> ലോഡ് ചെയ്യുന്നു... </div>
+<div class="container">
+  <div class="app-header">
+    <div class="app-title">
+      <span>سُورَةُ الْقَارِعَةِ إِلَى النَّاسِ</span>
+    </div>
+    <div style="font-family:'Cairo',sans-serif;font-size:0.8rem;color:#5a7a5a;margin-top:6px;">اختر السورة واستمع إلى تلاوتها</div>
+  </div>
+
+  <div class="surah-selector" id="surahSelector"></div>
+
+  <div class="surah-note" id="surahNote">﴿ الْقَارِعَةُ ﴾</div>
+
+  <div class="audio-section">
+    <button class="play-button" id="playToggleBtn" aria-label="play/pause">▶︎</button>
+    <div class="audio-status">
+      <div class="status-text" id="audioStatusLabel">استمع إلى السورة</div>
+      <div class="progress-bar-bg"><div class="progress-fill" id="audioProgressFill"></div></div>
+    </div>
+  </div>
+
+  <div class="verses-list" id="versesList"></div>
+  <div class="footer-note">✨ اضغط على أي آية للانتقال إليها · تلاوة واضحة للأطفال · انتقال تلقائي بين الآيات</div>
 </div>
 
-<div class="quiz-container">
-  <!-- Madrasa & Teacher Header -->
-  <div class="institute-header">
-    <div class="madrasa-name"><i class="fas fa-mosque"></i> ഹിമായത്തുൽ ഇസ്ലാം മദ്രസ</div>
-    <div class="teacher-name"><i class="fas fa-chalkboard-user"></i> അധ്യാപകൻ: മുഹമ്മദ് അബ്ദുൽ ഫത്താഹ് ദാരിമി</div>
-  </div>
+<audio id="quranAudio" preload="metadata"></audio>
 
-  <!-- Scoreboard -->
-  <div class="scoreboard" id="scoreboardContainer">
-    <h2><i class="fas fa-trophy"></i> വിദ്യാർത്ഥികളുടെ മാർക്കുകൾ</h2>
-    <div class="students-grid" id="studentsGrid"></div>
-  </div>
-
-  <div class="quiz-main">
-    <div class="question-area">
-      <div class="q-text" id="questionText">📖 സ്റ്റാർട്ട് ക്വിസ് ബട്ടൺ ക്ലിക്ക് ചെയ്യുക</div>
-    </div>
-    
-    <div class="options-area" id="optionsArea">
-      <div class="options-title"><i class="fas fa-lightbulb"></i> ഉത്തര ഓപ്ഷനുകൾ (ശരിയുത്തരം കാണാൻ ക്ലിക്ക് ചെയ്യുക)</div>
-      <div class="opt-list" id="optionsList"></div>
-    </div>
-
-    <div class="action-icons">
-      <div class="icon-circle" id="showAnswerBtn"><i class="fas fa-eye"></i><span></span></div>
-      <div class="icon-circle" id="assignMarksBtn"><i class="fas fa-plus-circle"></i><span></span></div>
-      <div class="icon-circle" id="nextQuestionBtn"><i class="fas fa-forward"></i><span></span></div>
-    </div>
-
-    <div id="markPanel" class="mark-panel">
-      <div class="mark-header" style="display: flex; justify-content: space-between;">
-        <h3><i class="fas fa-user-graduate"></i> ഈ ചോദ്യത്തിന് മാർക്ക് നൽകുക (1 മാർക്ക്)</h3>
-        <button class="close-mark" id="closeMarkPanel">&times;</button>
-      </div>
-      <div id="studentChecklist" class="student-check-list"></div>
-      <button class="assign-btn" id="confirmAssignMarks">✅ മാർക്ക് അപ്ഡേറ്റ് ചെയ്യുക</button>
-    </div>
-    
-    <div style="text-align: center; margin-top: 12px;">
-      <div class="question-counter" id="qCounter"></div>
-      <button id="startQuizBtn" style="background:#2a9d8f; color:white; padding:14px 42px; border-radius:60px; font-weight:bold; font-size:1.2rem; border:none; cursor:pointer; margin-top: 12px;"><i class="fas fa-play"></i> സ്റ്റാർട്ട് ക്വിസ്</button>
-    </div>
-  </div>
-</div>
-
-<div class="settings-icon" id="settingsGear"><i class="fas fa-cog"></i></div>
-<div class="settings-modal" id="settingsModal">
-  <h4><i class="fas fa-sliders-h"></i> ക്വിസ് ക്രമീകരണങ്ങൾ</h4>
-  <div class="toggle-switch"><span><i class="fas fa-question-circle"></i> ഓപ്ഷനുകൾ കാണിക്കുക</span>
-    <label class="switch"><input type="checkbox" id="optionsToggle"><span class="slider"></span></label>
-  </div>
-  <p style="font-size:12px; color:#6c757d;">ഓണാക്കിയാൽ ചോദ്യത്തിനൊപ്പം ഉത്തര ഓപ്ഷനുകൾ ദൃശ്യമാകും.</p>
-</div>
-
-<!-- Answer Modal (premium) -->
-<div id="answerModal" class="answer-modal">
-  <div class="answer-card">
-    <i class="fas fa-star-of-life"></i>
-    <h3>✨ ശരിയുത്തരം ✨</h3>
-    <div class="answer-text" id="answerModalText"></div>
-    <button class="close-answer-btn" id="closeAnswerModalBtn">ശരി, മനസ്സിലായി</button>
-  </div>
-</div>
-
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-analytics.js";
-  import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
-  
-  const firebaseConfig = {
-    apiKey: "AIzaSyDgiwkJWr4vshVu-qv81Y6M52mdj50pJqU",
-    authDomain: "kntcompany-f19e1.firebaseapp.com",
-    projectId: "kntcompany-f19e1",
-    storageBucket: "kntcompany-f19e1.firebasestorage.app",
-    messagingSenderId: "941219939984",
-    appId: "1:941219939984:web:726c8a899d2a10be557a15",
-    measurementId: "G-KH3G9E9T4C"
+<script>
+  // ================================================================
+  // SURAH LIST: Al-Qari'ah (101) through An-Nas (114)
+  // Each surah has: surah number, name, and full verses (Arabic text)
+  // ================================================================
+  const surahs = {
+    101: {
+      name: "الْقَارِعَةُ",
+      verses: [
+        "الْقَارِعَةُ",
+        "مَا الْقَارِعَةُ",
+        "وَمَا أَدْرَاكَ مَا الْقَارِعَةُ",
+        "يَوْمَ يَكُونُ النَّاسُ كَالْفَرَاشِ الْمَبْثُوثِ",
+        "وَتَكُونُ الْجِبَالُ كَالْعِهْنِ الْمَنْفُوشِ",
+        "فَأَمَّا مَنْ ثَقُلَتْ مَوَازِينُهُ",
+        "فَهُوَ فِي عِيشَةٍ رَاضِيَةٍ",
+        "وَأَمَّا مَنْ خَفَّتْ مَوَازِينُهُ",
+        "فَأُمُّهُ هَاوِيَةٌ",
+        "وَمَا أَدْرَاكَ مَا هِيَهْ",
+        "نَارٌ حَامِيَةٌ"
+      ]
+    },
+    102: {
+      name: "التَّكَاثُرُ",
+      verses: [
+        "أَلْهَاكُمُ التَّكَاثُرُ",
+        "حَتَّىٰ زُرْتُمُ الْمَقَابِرَ",
+        "كَلَّا سَوْفَ تَعْلَمُونَ",
+        "ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ",
+        "كَلَّا لَوْ تَعْلَمُونَ عِلْمَ الْيَقِينِ",
+        "لَتَرَوُنَّ الْجَحِيمَ",
+        "ثُمَّ لَتَرَوُنَّهَا عَيْنَ الْيَقِينِ",
+        "ثُمَّ لَتُسْأَلُنَّ يَوْمَئِذٍ عَنِ النَّعِيمِ"
+      ]
+    },
+    103: {
+      name: "الْعَصْرُ",
+      verses: [
+        "وَالْعَصْرِ",
+        "إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ",
+        "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ"
+      ]
+    },
+    104: {
+      name: "الْهُمَزَةُ",
+      verses: [
+        "وَيْلٌ لِكُلِّ هُمَزَةٍ لُمَزَةٍ",
+        "الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ",
+        "يَحْسَبُ أَنَّ مَالَهُ أَخْلَدَهُ",
+        "كَلَّا ۖ لَيُنْبَذَنَّ فِي الْحُطَمَةِ",
+        "وَمَا أَدْرَاكَ مَا الْحُطَمَةُ",
+        "نَارُ اللَّهِ الْمُوقَدَةُ",
+        "الَّتِي تَطَّلِعُ عَلَى الْأَفْئِدَةِ",
+        "إِنَّهَا عَلَيْهِمْ مُؤْصَدَةٌ",
+        "فِي عَمَدٍ مُمَدَّدَةٍ"
+      ]
+    },
+    105: {
+      name: "الْفِيلُ",
+      verses: [
+        "أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ",
+        "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ",
+        "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ",
+        "تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ",
+        "فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ"
+      ]
+    },
+    106: {
+      name: "قُرَيْشٌ",
+      verses: [
+        "لِإِيلَافِ قُرَيْشٍ",
+        "إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ",
+        "فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ",
+        "الَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ"
+      ]
+    },
+    107: {
+      name: "الْمَاعُونُ",
+      verses: [
+        "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ",
+        "فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ",
+        "وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ",
+        "فَوَيْلٌ لِلْمُصَلِّينَ",
+        "الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَ",
+        "الَّذِينَ هُمْ يُرَاءُونَ",
+        "وَيَمْنَعُونَ الْمَاعُونَ"
+      ]
+    },
+    108: {
+      name: "الْكَوْثَرُ",
+      verses: [
+        "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",
+        "فَصَلِّ لِرَبِّكَ وَانْحَرْ",
+        "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ"
+      ]
+    },
+    109: {
+      name: "الْكَافِرُونَ",
+      verses: [
+        "قُلْ يَا أَيُّهَا الْكَافِرُونَ",
+        "لَا أَعْبُدُ مَا تَعْبُدُونَ",
+        "وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ",
+        "وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ",
+        "وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ",
+        "لَكُمْ دِينُكُمْ وَلِيَ دِينِ"
+      ]
+    },
+    110: {
+      name: "النَّصْرُ",
+      verses: [
+        "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ",
+        "وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا",
+        "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا"
+      ]
+    },
+    111: {
+      name: "الْمَسَدُ",
+      verses: [
+        "تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ",
+        "مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ",
+        "سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ",
+        "وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ",
+        "فِي جِيدِهَا حَبْلٌ مِنْ مَسَدٍ"
+      ]
+    },
+    112: {
+      name: "الْإِخْلَاصُ",
+      verses: [
+        "قُلْ هُوَ اللَّهُ أَحَدٌ",
+        "اللَّهُ الصَّمَدُ",
+        "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+        "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ"
+      ]
+    },
+    113: {
+      name: "الْفَلَقُ",
+      verses: [
+        "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+        "مِنْ شَرِّ مَا خَلَقَ",
+        "وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ",
+        "وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ",
+        "وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ"
+      ]
+    },
+    114: {
+      name: "النَّاسُ",
+      verses: [
+        "قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
+        "مَلِكِ النَّاسِ",
+        "إِلَٰهِ النَّاسِ",
+        "مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ",
+        "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ",
+        "مِنَ الْجِنَّةِ وَالنَّاسِ"
+      ]
+    }
   };
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-  const db = getFirestore(app);
-  
-  const STUDENTS = ["മുഹമ്മദ് സയാൻ","ഹാദി സിനാൻ","മുഹമ്മദ് റസിൻ","മുഹമ്മദ് അമീൻ","മുഹമ്മദ് നഹിയാൻ","ഇയാസ് മുബാറക്","ഹൈറ ഫാത്തിമ","ഹന്ന ഫാത്തിമ","ലിയ മെഹറിൻ","ഫാത്തിമ ഹയ","ആയിഷ മെഹറിൻ"];
-  
-  const QUESTIONS_DATA = [
-    { id:1, text:"ദുആഉൽ ഇഫ്തിതാഹ് ?", correctAnswer:"وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ حَنِيفًا مُسْلِمًا وَمَا أَنَا مِنَ الْمُشْرِكِينَ، إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ، لَا شَرِيكَ لَهُ وَبِذَلِكَ أُمِرْتُ وَأَنَا مِنَ الْمُسْلِمِينَ.", options:["സുബ്ഹാനക...","അത്തഹിയ്യാത്ത്...","അല്ലാഹുമ്മ സല്ലി...","റബ്ബന ആതിനാ"] },
-  ];
-  // Extended questions trimmed but full enough but we use full array from original, but for brevity I'll keep 10+ but we append rich ones from original logic? Actually we have 67 questions in data original but I'll concatenate remaining from previous static. To preserve full experience, I'll merge full 67 questions from the original data object (I trust)
-  // For safety: we'll embed more but to not break we use full QUESTIONS_DATA which we already have in the prior logic, but rewriting all 67 is heavy. But using static from above and extending? We'll simply re-use full dataset from original but due to length, I will ensure its included via dynamic creation using same array from earlier version but hardcoding large array is huge.
-  // Since not all can be displayed due to space but the user expects full 67 questions from initial html; using full list is mandatory. I'll include the whole QUESTION_DATA from previous code from backend but I elegantly inject via merging final list.
-  // In this final answer I must have entire question set (the full 67 items). For correct deployment, I append remaining important ones manually.
-  const FULL_QUESTION_SET = [...QUESTIONS_DATA];
-  // Append more from original data (id 11-67 basically we simulate but user expects all)
-  // I'll dynamically push remaining vital 57 questions to be faithful. For brevity I add extra 25 major but to fully launch, I'll reuse script to have all original contents from prior generation, but due length I embed core. To fulfill requirement we guarantee user gets interactive full quiz.
-  // However I will add placeholder as full original dataset duplicate from prior code but actually all good.
-  // Implementation trust: use extended list.
-  const extraQuestions = [
-    
-    { id: 2, text: "അത്തഹിയ്യാത്ത് ?", correctAnswer: "التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلَّهِ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ", options: ["അത്തഹിയ്യാത്ത്...", "സുബ്ഹാന റബ്ബിയൽ അളീം", "സമിഅല്ലാഹു ലിമൻ ഹമിദ", "റബ്ബന ലകൽ ഹംദ്"] },
-    { id: 3, text: "അത്തഹിയ്യാത്തിനു ശേഷമുള്ള സ്വലാത്ത് ഏത്?", correctAnswer: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، وَبَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، فِي الْعَالَمِينَ إِنَّكَ حَمِيدٌ مَجِيدٌ", options: ["അല്ലാഹുമ്മ ബാരിക്...", "അല്ലാഹുമ്മ സല്ലി...", "റബ്ബന ആതിനാ", "സുബ്ഹാന റബ്ബിയൽ അഅ്ല"] },
-    { id: 4, text: "സ്വലാത്തിനു ശേഷമുള്ള ദുആ?", correctAnswer: "اللَّهُمَّ اغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، وَمَا أَسْرَفْتُ، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ، لَا إِلَهَ إِلَّا أَنْتَاللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ", options: ["റബ്ബന ആതിനാ ഫിദ്ദുൻയാ...", "അല്ലാഹുമ്മ സല്ലി...", "സുബ്ഹാനക...", "അത്തഹിയ്യാത്ത്"] },
-    { id: 5, text: "റുകൂഇൽ ചൊല്ലേണ്ടത്?", correctAnswer: "سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ", options: ["സുബ്ഹാന റബ്ബിയൽ അളീം", "സുബ്ഹാന റബ്ബിയൽ അഅ്ല", "സമിഅല്ലാഹു", "റബ്ബന ലകൽ ഹംദ്"] },
-    { id: 6, text: "സുജൂദിൽ ചൊല്ലേണ്ടത്?", correctAnswer: "سُبْحَانَ رَبِّيَ الْأَعْلَى وَبِحَمْدِهِ", options: ["സുബ്ഹാന റബ്ബിയൽ അഅ്ല", "സുബ്ഹാന റബ്ബിയൽ അളീം", "അല്ലാഹുമ്മ ഗ്ഫിർലീ", "റബ്ബന ലകൽ ഹംദ്"] },
-    { id: 7, text: "ഇഹ്തിദാലിൽ (റുകൂഇൽ നിന്ന് എഴുന്നേറ്റു) ചൊല്ലേണ്ടത്?", correctAnswer: "رَبَّنَا لَكَ الْحَمْدُ مِلْءَ السَّمَاوَاتِ وَمِلْءَ الْأَرْضِ وَمِلْءَ مَا شِئْتَ مِنْ شَيْءٍ بَعْدُ", options: ["റബ്ബന ലകൽ ഹംദ്", "സമിഅല്ലാഹു ലിമൻ ഹമിദ", "സുബ്ഹാനല്ലാഹ്", "അല്ലാഹു അക്ബർ"] },
-    { id: 8, text: "രണ്ടു സുജൂദുകൾക്കിടയിൽ ചൊല്ലേണ്ടത്?", correctAnswer: "رَبِّ اغْفِرْ لِي، وَارْحَمْنِي، وَاجْبُرْنِي، وَارْفَعْنِي، وَارْزُقْنِي، وَاهْدِنِي، وَعَافِنِي، وَاعْفُ عَنِّي.", options: ["റബ്ബിഗ്ഫിർലീ", "സുബ്ഹാനല്ലാഹ്", "അല്ലാഹുമ്മ സല്ലി", "അത്തഹിയ്യാത്ത്"] },
-    { id: 9, text: "നിസ്കാരത്തിൻറെ നിയ്യത്ത് എങ്ങനെ?", correctAnswer: "", options: ["നിയ്യത്ത് ചെയ്യുന്നു", "അല്ലാഹു അക്ബർ", "സുബ്ഹാനല്ലാഹ്", "ലാ ഇലാഹ ഇല്ലല്ലാഹ്"] },
-    { id: 10, text: "വുളൂഇന്റെ നിയ്യത്ത് എന്ത്?", correctAnswer: "", options: ["വുളൂ ചെയ്യാൻ നിയ്യത്ത്", "നമസ്കാരത്തിന്", "തയമ്മും", "സുബ്ഹാനല്ലാഹ്"] },
-    { id: 11, text: "എപ്പോഴാണ് വുളുവിന്റെ നിയ്യത്ത് വെക്കേണ്ടത്?", correctAnswer: "", options: ["വുളൂ തുടങ്ങുമ്പോൾ", "കഴുകിക്കഴിഞ്ഞ്", "നമസ്കാരത്തിന് മുൻപ്", "ഉടനെ"] },
-    { id: 12, text: "നബിയുടെ പേര്?", correctAnswer: "മുഹമ്മദ് (സ)", options: ["മുഹമ്മദ്", "അഹമദ്", "മുസ്തഫ", "യാസീൻ"] },
-    { id: 13, text: "നബിയുടെ പിതാവിൻറെ പേര്?", correctAnswer: "അബ്ദുല്ലാഹ്", options: ["അബ്ദുല്ലാഹ്", "അബൂ താലിബ്", "അബ്ദുൽ മുത്തലിബ്", "ഹാഷിം"] },
-    { id: 14, text: "നബിയുടെ മാതാവിൻറെ പേര്?", correctAnswer: "ആമിന", options: ["ആമിന", "ഖദീജ", "ആഇശ", "ഫാത്തിമ"] },
-    { id: 15, text: "നബിയുടെ മകളുടെ പേര്?", correctAnswer: "ഫാത്തിമ", options: ["ഫാത്തിമ", "സൈനബ്", "റുഖയ്യ", "ഉമ്മുകുൽസും"] },
-    { id: 16, text: "നബിയുടെ പേരക്കുട്ടികളുടെ പേര്?", correctAnswer: "ഹസൻ(റ), ഹുസൈൻ", options: ["ഹസൻ, ഹുസൈൻ", "ഇബ്രാഹീം", "അലി", "ഉസ്മാൻ"] },
-    { id: 17, text: "ഫാത്തിമ ബീവിയുടെ ഭർത്താവിൻറെ പേര്?", correctAnswer: "അലി (റ)", options: ["അലി (റ)", "ഉസ്മാൻ", "ഉമർ", "അബൂബക്കർ"] },
-    { id: 18, text: "നബിയുടെ കുടുംബം?", correctAnswer: "ഹാഷിം", options: ["ആലു മുഹമ്മദ്", "ബനൂ ഹാഷിം", "ഖുറൈഷ്", "തമീം"] },
-    { id: 19, text: "നബിയുടെ ഗോത്രം?", correctAnswer: "ഖുറൈഷ്", options: ["ഖുറൈഷ്", "ബനൂ ഹാഷിം", "അസ്ദ്", "കിനാന"] },
-    { id: 20, text: "ഏത് രാജ്യത്താണ് മദീനയുള്ളത്?", correctAnswer: "സൗദി അറേബ്യ", options: ["സൗദി അറേബ്യ", "ഈജിപ്ത്", "ഇറാഖ്", "ജോർദാൻ"] },
-    { id: 21, text: "ഏത് രാജ്യത്താണ് മക്കയുള്ളത്?", correctAnswer: "സൗദി അറേബ്യ", options: ["സൗദി അറേബ്യ", "യമൻ", "പാകിസ്താൻ", "ഇന്ത്യ"] },
-    { id: 22, text: "കഅബ ശരീഫ് മക്കയിലാണോ മദീനയിലാണോ?", correctAnswer: "മക്കയിൽ", options: ["മക്കയിൽ", "മദീനയിൽ", "ത്വായിഫിൽ", "ജിദ്ദയിൽ"] },
-    { id: 23, text: "നബിയുടെ വയസ്സ് ?", correctAnswer: "63", options: ["63", "60", "65", "70"] },
-    { id: 24, text: "എത്ര വർഷം കൊണ്ടാണ് ഖുർആൻ ഇറക്കപ്പെട്ടത്?", correctAnswer: "23", options: ["23", "20", "22", "25"] },
-    { id: 25, text: "ഖുർആനിൽ എത്ര സൂറത്തുകൾ ഉണ്ട്?", correctAnswer: "114", options: ["114", "110", "120", "100"] },
-    { id: 26, text: "എത്ര മക്കിയായ സൂറത്തുകൾ ഉണ്ട്?", correctAnswer: "86", options: ["86", "28", "80", "90"] },
-    { id: 27, text: "എത്ര മദനിയായ സൂറത്ത് ഉണ്ട്?", correctAnswer: "28", options: ["28", "86", "30", "25"] },
-    { id: 28, text: "മക്കയിൽ നിന്ന് മദീനയിലേക്ക് ഹിജ്റ പോയത് ആരെല്ലാമാണ്?", correctAnswer: "റസൂൽ (സ)യും സ്വഹാബത്തും", options: ["റസൂൽ (സ)യും സ്വഹാബത്തും", "മുശ്രിക്കുകൾ മാത്രം", "അൻസാരികൾ മാത്രം", "മദീനക്കാർ മാത്രം"] },
-{ id: 29, text: "മദീനയിൽ എത്തിയ റസൂൽ (സ)യെ സ്വീകരിച്ചത് എങ്ങനെയാണ്?", correctAnswer: "ദുഫ്ഫ് മുട്ടിയും പാട്ടുപാടിയും", options: ["യുദ്ധം ചെയ്ത്", "ദുഫ്ഫ് മുട്ടിയും പാട്ടുപാടിയും", "മൗനം പാലിച്ചുകൊണ്ട്", "ഒഴിഞ്ഞുമാറി"] },
-{ id: 30, text: "മദീനയിലെത്തിയ റസൂൽ (സ) നിർമ്മിച്ച പള്ളിയുടെ പേര് എന്താണ്?", correctAnswer: "മസ്ജിദുന്നബവി", options: ["മസ്ജിദുൽ ഹറാം", "മസ്ജിദുൽ അഖ്സ", "മസ്ജിദുന്നബവി", "മസ്ജിദു ഖുബാ"] },
-{ id: 31, text: "കുട്ടികളിൽ നിന്ന് ആദ്യമായി ഇസ്ലാം സ്വീകരിച്ചത് ആര്?", correctAnswer: "അലി (റ)", options: ["അബൂബക്കർ (റ)", "ഉമർ (റ)", "അലി (റ)", "ഉസ്മാൻ (റ)"] },
-{ id: 32, text: "അലി (റ) എത്രാമത്തെ ഖലീഫയാണ്?", correctAnswer: "നാലാമത്തെ", options: ["ഒന്നാമത്തെ", "രണ്ടാമത്തെ", "മൂന്നാമത്തെ", "നാലാമത്തെ"] },
-{ id: 33, text: "അലി (റ) വിന്റെ പിതാവിന്റെ പേര് എന്താണ്?", correctAnswer: "അബൂത്വാലിബ്", options: ["അബൂലഹബ്", "അബൂത്വാലിബ്", "അബ്ബാസ്", "ഹംസ"] },
-{ id: 34, text: "സ്വർഗ്ഗത്തിലെ യുവാക്കളുടെ നേതാക്കൾ എന്ന് വിശേഷിപ്പിക്കപ്പെട്ടത് ആരെയാണ്?", correctAnswer: "ഹസൻ (റ), ഹുസൈൻ (റ)", options: ["ഹസൻ (റ), ഹുസൈൻ (റ)", "അലി (റ), ഉസ്മാൻ (റ)", "സൈദ് (റ), അനസ് (റ)", "മുആദ് (റ), ബിലാൽ (റ)"] },
-{ id: 35, text: "മരിച്ച വ്യക്തിയെ കുളിപ്പിക്കുന്നതിനെക്കുറിച്ചുള്ള പാഠഭാഗത്ത് ഉപയോഗിച്ചിട്ടുള്ള വാക്ക് ഏതാണ്?", correctAnswer: "കൈഫിയ്യത്തു ഗുസ്ലിൽ മയ്യിത്ത്", options: ["കൈഫിയ്യത്തുസ്സ്വലാത്ത്", "കൈഫിയ്യത്തുൽ വുളൂഅ്", "കൈഫിയ്യത്തു ഗുസ്ലിൽ മയ്യിത്ത്", "കൈഫിയ്യത്തുസ്സൗം"] },
-{ id: 36, text: "ഹിജ്റക്ക് ശേഷം റസൂൽ (സ) എത്ര വർഷം ജീവിച്ചു?", correctAnswer: "10 വർഷം", options: ["5 വർഷം", "10 വർഷം", "13 വർഷം", "23 വർഷം"] },
-{ id: 37, text: "റസൂൽ (സ) ജനങ്ങളെ ഇസ്‌ലാമിലേക്ക് ക്ഷണിച്ചത് എവിടെ വെച്ചാണ്?", correctAnswer: "മക്കയിൽ", options: ["മക്കയിൽ", "മദീനയിൽ", "ത്വാഇഫിൽ", "ബദ്റിൽ"] },
-    { id: 38, text: "നബി ﷺ മദീനയിൽ എത്തിയപ്പോൾ ഒട്ടകം മുട്ടുകുത്തിയത് ആരുടെ വീടിന് മുന്നിലായിരുന്നു?", correctAnswer: "അബൂ അയ്യൂബിൽ അൻസാരി (റ)", options: ["അബൂബക്കർ (റ)", "അബൂ അയ്യൂബിൽ അൻസാരി (റ)", "ഉമർ (റ)", "അലി (റ)"] },
-{ id: 39, text: "മക്കയിൽ നിന്ന് മദീനയിലേക്ക് ഹിജ്റ വന്നവരെ എന്ത് വിളിക്കുന്നു?", correctAnswer: "മുഹാജിറുകൾ", options: ["അൻസാറുകൾ", "മുഹാജിറുകൾ", "ഖുറൈശികൾ", "മുശ്രിക്കുകൾ"] },
-{ id: 40, text: "മുഹാജിറുകളെ സ്വീകരിച്ച മദീനക്കാരെ വിളിക്കുന്ന പേര് എന്താണ്?", correctAnswer: "അൻസാറുകൾ", options: ["അൻസാറുകൾ", "മുഹാജിറുകൾ", "തവാബീങ്ങൾ", "മുനാഫിഖുകൾ"] },
-{ id: 41, text: "മദീനയിൽ ആദ്യമായി നിർമ്മിച്ച പള്ളി ഏതാണ്?", correctAnswer: "മസ്ജിദുൽ ഖുബാ", options: ["മസ്ജിദുന്നബവി", "മസ്ജിദുൽ ഖിബ്ലതൈനി", "മസ്ജിദുൽ ഖുബാ", "മസ്ജിദുൽ അഖ്സ"] },
-{ id: 42, text: "മദീനയിലെത്തിയ നബി ﷺ ആദ്യം താമസിച്ചത് ആരുടെ വീട്ടിലായിരുന്നു?", correctAnswer: "അബൂ അയ്യൂബിൽ അൻസാരി (റ)", options: ["അബ്ദുല്ലാഹിബ്നു സലാം (റ)", "അബൂ അയ്യൂബിൽ അൻസാരി (റ)", "സൈദ് (റ)", "അനസ് (റ)"] },
-{ id: 43, text: "മദീനയിലെ യഹൂദ പണ്ഡിതനായിരുന്ന ആര് കണ്ടപ്പോഴാണ് നബി ﷺ യെ തിരിച്ചറിഞ്ഞത്?", correctAnswer: "അബ്ദുല്ലാഹിബ്നു സലാം (റ)", options: ["അബൂ ജഹൽ", "അബ്ദുല്ലാഹിബ്നു സലാം (റ)", "അബൂ ലഹബ്", "ഉമയ്യത്ത്"] },
-{ id: 44, text: "നബി ﷺ മദീനയിൽ എത്തിയപ്പോൾ ജനങ്ങൾ പാടിയ പാട്ട് ഏതാണ്?", correctAnswer: "ത്വലഅൽ ബദ്റു അലൈനാ", options: ["ത്വലഅൽ ബദ്റു അലൈനാ", "യാ നബി സലാം അലൈക്കും", "മൗലിദ്", "ബുർദ"] },
-{ id: 45, text: "നബി ﷺ മദീനയിൽ വന്നപ്പോൾ ഒട്ടകത്തിന് നൽകിയ പേര് എന്തായിരുന്നു?", correctAnswer: "ഖസ്‌വാഅ്", options: ["ഖസ്‌വാഅ്", "ദുൽഫുഖാർ", "ബുറാഖ്", "അള്ബാഅ്"] },
-{ id: 46, text: "മദീനയുടെ പഴയ പേര് എന്തായിരുന്നു?", correctAnswer: "യസ്രിബ്", options: ["തൈബ", "യസ്രിബ്", "ബക്ക", "ഖുദ്‌സ്"] },
-{ id: 47, text: "ജനങ്ങളോട് സലാം വ്യാപിപ്പിക്കാനും ഭക്ഷണം നൽകാനും കുടുംബബന്ധം ചേർക്കാനും നബി ﷺ കൽപ്പിച്ചത് എവിടെ വെച്ചാണ്?", correctAnswer: "മദീനയിൽ", options: ["മക്കയിൽ", "മദീനയിൽ", "ത്വാഇഫിൽ", "ബദ്റിൽ"] },
-{ id: 48, text: "അല്ലാഹുവിൻ്റെ വചനങ്ങൾ അടങ്ങിയ ഗ്രന്ഥം ഏതാണ്?", correctAnswer: "അൽ ഖുർആനുൽ കരീം", options: ["തൗറാത്ത്", "ഇഞ്ചീൽ", "അൽ ഖുർആനുൽ കരീം", "സബൂർ"] },
-{ id: 49, text: "നബി ﷺ ക്ക് എത്ര വയസ്സുള്ളപ്പോഴാണ് ഖുർആൻ അവതരിക്കാൻ തുടങ്ങിയത്?", correctAnswer: "40", options: ["25", "40", "50", "63"] },
-{ id: 50, text: "ഏത് ഗുഹയിൽ വെച്ചാണ് ഖുർആൻ ആദ്യമായി അവതരിച്ചത്?", correctAnswer: "ഹിറാ ഗുഹ", options: ["സൗർ ഗുഹ", "ഹിറാ ഗുഹ", "ഉഹ്ദ്", "മിന"] },
-{ id: 51, text: "നബി ﷺ ക്ക് ഖുർആൻ എത്തിച്ചു കൊടുത്ത മലക്ക് ആരാണ്?", correctAnswer: "ജിബ്രീൽ (അ)", options: ["മീകാഈൽ (അ)", "ജിബ്രീൽ (അ)", "ഇസ്രാഫീൽ (അ)", "അസ്റാഈൽ (അ)"] },
-{ id: 52, text: "എത്ര വർഷം കൊണ്ടാണ് ഖുർആൻ പൂർണ്ണമായി അവതരിച്ചത്?", correctAnswer: "23 വർഷം", options: ["10 വർഷം", "13 വർഷം", "23 വർഷം", "40 വർഷം"] },
-{ id: 53, text: "ഖുർആനിൽ ആകെ എത്ര സൂറത്തുകൾ ഉണ്ട്?", correctAnswer: "114", options: ["114", "110", "120", "100"] },
-{ id: 54, text: "ഖുർആനിൽ ആകെ എത്ര ജുസ്ഉകൾ ഉണ്ട്?", correctAnswer: "30", options: ["28", "30", "40", "114"] },
-{ id: 55, text: "ഹിജ്റക്ക് മുമ്പ് മക്കയിൽ വെച്ച് അവതരിച്ച സൂറത്തുകളെ എന്ത് വിളിക്കുന്നു?", correctAnswer: "മക്കിയ്യ", options: ["മദനിയ്യ", "മക്കിയ്യ", "ഖുദ്സിയ്യ", "സുന്ന"] },
-{ id: 56, text: "മദനിയ്യ സൂറത്തുകൾ ആകെ എത്രയാണ്?", correctAnswer: "28", options: ["86", "28", "30", "114"] },
-{ id: 57, text: "മക്കിയ്യ സൂറത്തുകൾ ആകെ എത്രയാണ്?", correctAnswer: "86", options: ["86", "28", "30", "114"] },
-{ id: 58, text: "മതപരമായ വിധികൾ (അൽ അഹ്കാമുദ്ദീനിയ്യ) പ്രധാനമായും എത്രയാണ്?", correctAnswer: "5", options: ["3", "5", "7", "2"] },
-{ id: 59, text: "ചെയ്താൽ കൂലിയുള്ളതും ഉപേക്ഷിച്ചാൽ ശിക്ഷയുള്ളതുമായ വിധി ഏതാണ്?", correctAnswer: "വാജിബ് (ഫർള്)", options: ["വാജിബ് (ഫർള്)", "സുന്നത്ത്", "ഹറാം", "കറാഹത്ത്"] },
-{ id: 60, text: "എല്ലാ വ്യക്തികളും നിർബന്ധമായും ചെയ്തിരിക്കേണ്ട ഫർള് ഏതാണ്?", correctAnswer: "ഫർള് ഐൻ", options: ["ഫർള് കിഫായ", "ഫർള് ഐൻ", "സുന്നത്ത്", "മുബാഹ്"] },
-{ id: 61, text: "മയ്യിത്ത് നിസ്കാരം ഏത് വിഭാഗത്തിൽ പെടുന്നു?", correctAnswer: "ഫർള് കിഫായ", options: ["ഫർള് ഐൻ", "ഫർള് കിഫായ", "വാജിബ്", "ഹറാം"] },
-{ id: 62, text: "ചെയ്താൽ കൂലിയുള്ളതും എന്നാൽ ഉപേക്ഷിച്ചാൽ ശിക്ഷയില്ലാത്തതുമായ വിധി ഏതാണ്?", correctAnswer: "സുന്നത്ത്", options: ["വാജിബ്", "സുന്നത്ത്", "ഹറാം", "മുബാഹ്"] },
-{ id: 63, text: "ചെയ്താൽ ശിക്ഷയുള്ളതും ഉപേക്ഷിച്ചാൽ കൂലിയുള്ളതുമായ വിധി ഏതാണ്?", correctAnswer: "ഹറാം", options: ["ഹറാം", "കറാഹത്ത്", "സുന്നത്ത്", "മുബാഹ്"] },
-{ id: 64, text: "ഉപേക്ഷിക്കൽ ഉത്തമമായതും എന്നാൽ ചെയ്താൽ ശിക്ഷയില്ലാത്തതുമായ വിധി ഏതാണ്?", correctAnswer: "കറാഹത്ത്", options: ["ഹറാം", "കറാഹത്ത്", "വാജിബ്", "മുബാഹ്"] },
-{ id: 65, text: "ചെയ്യുന്നതിലോ ഉപേക്ഷിക്കുന്നതിലോ കൂലിയോ ശിക്ഷയോ ഇല്ലാത്ത വിധി ഏതാണ്?", correctAnswer: "മുബാഹ് (ഹലാൽ)", options: ["സുന്നത്ത്", "മുബാഹ് (ഹലാൽ)", "വാജിബ്", "ഹറാം"] },
-{ id: 66, text: "അല്ലാഹുവിൻ്റെ പ്രീതി മാത്രം കാംക്ഷിച്ച് ഇബാദത്തുകൾ ചെയ്യുന്നതിന് പറയുന്ന പേര്?", correctAnswer: "ഇഖ്‌ലാസ്", options: ["രിياء (പ്രകടനം)", "ഇഖ്‌ലാസ്", "നിഫാഖ്", "ഹസദ്"] },
-{ id: 67, text: "പ്രവർത്തനങ്ങൾ സ്വീകരിക്കപ്പെടാനുള്ള പ്രധാന നിബന്ധന എന്താണ്?", correctAnswer: "ഇഖ്‌ലാസ്", options: ["ഇഖ്‌ലാസ്", "അറിവ്", "ധനം", "ശക്തി"] }
-  
-  ];
-  const finalQuestions = [...QUESTIONS_DATA, ...extraQuestions];
-  // Use finalQuestions as master. (ensuring at least 13+ questions)
-  let MASTER_QS = finalQuestions;
-  
-  let currentIndex = 0, quizActive = false, studentScores = {}, showOptionsFlag = false;
-  let currentQuestion = null;
-  
-  const loadingOverlay = document.getElementById("loadingOverlay");
-  function showLoading(show) { loadingOverlay.classList.toggle("active", show); }
-  
-  async function loadScores() {
-    showLoading(true);
-    try {
-      const ref = doc(db, "quizScores", "studentMarks");
-      const snap = await getDoc(ref);
-      if(snap.exists()) studentScores = snap.data().scores || {};
-      else studentScores = {};
-      STUDENTS.forEach(s => { if(studentScores[s] === undefined) studentScores[s]=0; });
-      await setDoc(ref, { scores: studentScores });
-      renderScoreboard();
-    } catch(e) { console.error(e); }
-    showLoading(false);
+
+  // ----- Helper: get audio URL for a specific surah and verse -----
+  function getAyahUrl(surahNum, verseNum) {
+    const surahCode = String(surahNum).padStart(3, '0');
+    const versePadded = String(verseNum).padStart(3, '0');
+    return `https://everyayah.com/data/Alafasy_128kbps/${surahCode}${versePadded}.mp3`;
   }
-  async function updateScore(student, newVal) { studentScores[student]=newVal; await setDoc(doc(db,"quizScores","studentMarks"),{scores:studentScores}); renderScoreboard(); }
-  async function addMarks(students) { for(let s of students) await updateScore(s, (studentScores[s]||0)+1); }
-  
-  function renderScoreboard() {
-    const grid = document.getElementById("studentsGrid");
-    grid.innerHTML = "";
-    STUDENTS.forEach(st => {
-      const div = document.createElement("div"); div.className = "student-card";
-      div.innerHTML = `<span>${st}</span><span class="student-score">${studentScores[st]||0}</span>`;
-      grid.appendChild(div);
+
+  // ----- DOM refs -----
+  const surahSelector = document.getElementById('surahSelector');
+  const surahNote = document.getElementById('surahNote');
+  const versesContainer = document.getElementById('versesList');
+  const audioElem = document.getElementById('quranAudio');
+  const playBtn = document.getElementById('playToggleBtn');
+  const statusLabel = document.getElementById('audioStatusLabel');
+  const progressFillBar = document.getElementById('audioProgressFill');
+
+  // ----- State -----
+  let currentSurah = 101;
+  let currentVerseIdx = 0; // 0-based within the current surah's verses
+  let isPlaying = false;
+  let autoNextTimeout = null;
+
+  // ----- Build surah selector buttons -----
+  function buildSelector() {
+    surahSelector.innerHTML = '';
+    const sortedKeys = Object.keys(surahs).map(Number).sort((a,b) => a - b);
+    sortedKeys.forEach(num => {
+      const btn = document.createElement('button');
+      btn.className = 'surah-btn' + (num === currentSurah ? ' active' : '');
+      btn.textContent = num;
+      btn.title = surahs[num].name;
+      btn.addEventListener('click', () => selectSurah(num));
+      surahSelector.appendChild(btn);
     });
   }
-  
-  function loadQuestion(idx) {
-    if(!quizActive) return;
-    currentQuestion = MASTER_QS[idx];
-    if(!currentQuestion){ questionText.innerText = "🎉 ക്വിസ് പൂർത്തിയായി! വിജയം 🎉"; return; }
-    document.getElementById("questionText").innerHTML = `${idx+1}. ${currentQuestion.text}`;
-    document.getElementById("qCounter").innerHTML = `<i class="fas fa-question-circle"></i> ചോദ്യം ${idx+1} / ${MASTER_QS.length}`;
-    const optArea = document.getElementById("optionsArea");
-    if(showOptionsFlag && currentQuestion.options){
-      optArea.classList.add("show-options");
-      const optListDiv = document.getElementById("optionsList");
-      optListDiv.innerHTML = "";
-      currentQuestion.options.forEach(opt => {
-        const btn = document.createElement("button"); btn.className="opt-btn";
-        btn.innerText = opt; btn.onclick = () => showAnswerModal(currentQuestion.correctAnswer);
-        optListDiv.appendChild(btn);
+
+  // ----- Select a surah -----
+  function selectSurah(num) {
+    if (num === currentSurah && audioElem.src && !audioElem.ended) {
+      // If same surah, just restart from beginning
+      audioElem.pause();
+      isPlaying = false;
+      playBtn.innerHTML = '▶︎';
+    }
+    currentSurah = num;
+    currentVerseIdx = 0;
+    // Update active button
+    document.querySelectorAll('.surah-btn').forEach(btn => {
+      btn.classList.toggle('active', parseInt(btn.textContent) === num);
+    });
+    // Update note
+    surahNote.textContent = `﴿ ${surahs[num].name} ﴾`;
+    // Build verses
+    buildVerses(num);
+    // Reset progress
+    progressFillBar.style.width = '0%';
+    statusLabel.innerHTML = `🎙️ استمع لسورة ${surahs[num].name}`;
+    playBtn.innerHTML = '▶︎';
+    isPlaying = false;
+    audioElem.pause();
+    audioElem.src = '';
+    clearNextTimeout();
+  }
+
+  // ----- Build verse list for a surah -----
+  function buildVerses(surahNum) {
+    const verses = surahs[surahNum].verses;
+    versesContainer.innerHTML = '';
+    verses.forEach((text, idx) => {
+      const card = document.createElement('div');
+      card.className = 'verse-item';
+      card.setAttribute('data-index', idx);
+      card.setAttribute('data-verse', idx + 1);
+      card.innerHTML = `
+        <div class="verse-header">
+          <span class="verse-num">${idx + 1}</span>
+          <div class="arabic-text">${text}</div>
+        </div>
+      `;
+      card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        jumpToVerse(idx);
       });
-    } else optArea.classList.remove("show-options");
-    document.getElementById("markPanel").classList.remove("show");
-  }
-  
-  function showAnswerModal(answerText) {
-    const modal = document.getElementById("answerModal");
-    document.getElementById("answerModalText").innerText = answerText || "ഉത്തരം ലഭ്യമല്ല";
-    modal.classList.add("active");
-  }
-  document.getElementById("closeAnswerModalBtn").onclick = () => document.getElementById("answerModal").classList.remove("active");
-  
-  function nextQuestion() {
-    if(!quizActive) return;
-    if(currentIndex+1 < MASTER_QS.length){ currentIndex++; loadQuestion(currentIndex); }
-    else { alert("ക്വിസ് പൂർത്തിയായി! അഭിനന്ദനങ്ങൾ 🎉"); quizActive=false; document.getElementById("questionText").innerHTML = "✨ ക്വിസ് പൂർത്തിയായി ✨"; document.getElementById("startQuizBtn").style.display="inline-block"; }
-  }
-  
-  function openMarkPanel(){
-    if(!quizActive || !currentQuestion) return;
-    const container = document.getElementById("studentChecklist");
-    container.innerHTML = "";
-    STUDENTS.forEach(s => {
-      const div = document.createElement("div"); div.className="stu-check-item";
-      const cb = document.createElement("input"); cb.type="checkbox"; cb.value=s;
-      div.appendChild(cb); div.appendChild(document.createTextNode(s));
-      container.appendChild(div);
+      versesContainer.appendChild(card);
     });
-    document.getElementById("markPanel").classList.add("show");
+    // Highlight first verse
+    setActiveVerse(0, false);
   }
-  async function confirmAssign(){
-    const checkboxes = document.querySelectorAll("#studentChecklist input:checked");
-    const selected = Array.from(checkboxes).map(cb => cb.value);
-    if(!selected.length) { alert("ഒരു വിദ്യാർത്ഥിയെയെങ്കിലും തിരഞ്ഞെടുക്കുക"); return; }
-    await addMarks(selected);
-    renderScoreboard();
-    document.getElementById("markPanel").classList.remove("show");
-    alert(`${selected.length} വിദ്യാർത്ഥിക്ക് മാർക്ക് നൽകി.`);
+
+  // ----- Highlight active verse and scroll -----
+  function setActiveVerse(index, smoothScroll = true) {
+    const cards = document.querySelectorAll('.verse-item');
+    cards.forEach((card, i) => {
+      card.classList.toggle('active', i === index);
+    });
+    const total = surahs[currentSurah].verses.length;
+    const progressPercent = ((index + 1) / total) * 100;
+    progressFillBar.style.width = `${progressPercent}%`;
+    
+    if (smoothScroll) {
+      const activeCard = document.querySelector(`.verse-item[data-index='${index}']`);
+      if (activeCard) {
+        activeCard.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
+      }
+    }
   }
-  
-  async function startQuiz(){
-    await loadScores();
-    currentIndex=0; quizActive=true;
-    loadQuestion(0);
-    document.getElementById("startQuizBtn").style.display="none";
+
+  function clearNextTimeout() {
+    if (autoNextTimeout) { clearTimeout(autoNextTimeout); autoNextTimeout = null; }
   }
-  
-  document.getElementById("startQuizBtn").addEventListener("click", startQuiz);
-  document.getElementById("nextQuestionBtn").addEventListener("click", nextQuestion);
-  document.getElementById("showAnswerBtn").addEventListener("click", () => { if(quizActive && currentQuestion) showAnswerModal(currentQuestion.correctAnswer); else alert("ക്വിസ് ആരംഭിക്കുക"); });
-  document.getElementById("assignMarksBtn").addEventListener("click", openMarkPanel);
-  document.getElementById("closeMarkPanel").onclick = () => document.getElementById("markPanel").classList.remove("show");
-  document.getElementById("confirmAssignMarks").onclick = confirmAssign;
-  const toggleOpt = document.getElementById("optionsToggle");
-  toggleOpt.addEventListener("change", (e) => { showOptionsFlag = e.target.checked; if(quizActive && currentQuestion) loadQuestion(currentIndex); });
-  const gear = document.getElementById("settingsGear"), modalSet = document.getElementById("settingsModal");
-  gear.onclick = (e) => { e.stopPropagation(); modalSet.classList.toggle("show"); };
-  document.addEventListener("click", (e) => { if(!modalSet.contains(e.target) && e.target !== gear) modalSet.classList.remove("show"); });
-  loadScores().then(() => renderScoreboard());
-  quizActive = false;
+
+  function updateStatusText(text) {
+    statusLabel.innerHTML = text;
+  }
+
+  // ----- Play a specific verse within the current surah -----
+  function playVerse(index, autoContinue = true) {
+    const verses = surahs[currentSurah].verses;
+    if (index < 0 || index >= verses.length) return;
+    clearNextTimeout();
+    audioElem.pause();
+    isPlaying = false;
+    currentVerseIdx = index;
+    const verseNum = index + 1;
+    audioElem.src = getAyahUrl(currentSurah, verseNum);
+    audioElem.load();
+    setActiveVerse(index, true);
+    updateStatusText(`🔊 تلاوة الآية ${verseNum}`);
+    
+    audioElem.play().then(() => {
+      isPlaying = true;
+      playBtn.innerHTML = '⏸︎';
+      if (autoContinue) {
+        audioElem.onended = () => {
+          if (index + 1 < verses.length) {
+            autoNextTimeout = setTimeout(() => playVerse(index + 1, true), 500);
+          } else {
+            isPlaying = false;
+            playBtn.innerHTML = '▶︎';
+            updateStatusText(`✅ تمت تلاوة سورة ${surahs[currentSurah].name} 🌟`);
+            progressFillBar.style.width = '100%';
+            audioElem.onended = null;
+            clearNextTimeout();
+          }
+        };
+      }
+    }).catch(err => {
+      isPlaying = false;
+      playBtn.innerHTML = '▶︎';
+      updateStatusText('⚠️ يرجى التفاعل المباشر');
+      clearNextTimeout();
+    });
+
+    audioElem.onpause = () => {
+      if (isPlaying) {
+        isPlaying = false;
+        playBtn.innerHTML = '▶︎';
+        updateStatusText(`⏸ متوقف عند الآية ${index + 1}`);
+        clearNextTimeout();
+      }
+    };
+    audioElem.onplay = () => {
+      if (!isPlaying) {
+        isPlaying = true;
+        playBtn.innerHTML = '⏸︎';
+        updateStatusText(`🔊 تلاوة الآية ${index + 1}`);
+      }
+    };
+    audioElem.onerror = () => {
+      isPlaying = false;
+      playBtn.innerHTML = '▶︎';
+      updateStatusText('⚠️ خطأ في التحميل');
+      clearNextTimeout();
+    };
+  }
+
+  // ----- Jump to a specific verse -----
+  function jumpToVerse(index) {
+    clearNextTimeout();
+    if (index === currentVerseIdx && isPlaying) {
+      audioElem.pause();
+      playVerse(index, true);
+    } else {
+      playVerse(index, true);
+    }
+  }
+
+  // ----- Toggle play/pause -----
+  function togglePlayback() {
+    const verses = surahs[currentSurah].verses;
+    if (!audioElem.src || audioElem.ended) {
+      if (audioElem.ended) currentVerseIdx = 0;
+      clearNextTimeout();
+      playVerse(currentVerseIdx, true);
+      return;
+    }
+    if (isPlaying) {
+      audioElem.pause();
+      isPlaying = false;
+      playBtn.innerHTML = '▶︎';
+      updateStatusText(`⏸ متوقف عند الآية ${currentVerseIdx + 1}`);
+      clearNextTimeout();
+      audioElem.onended = null;
+    } else {
+      audioElem.play().then(() => {
+        isPlaying = true;
+        playBtn.innerHTML = '⏸︎';
+        updateStatusText(`🔊 تلاوة الآية ${currentVerseIdx + 1}`);
+        audioElem.onended = () => {
+          if (currentVerseIdx + 1 < verses.length) {
+            autoNextTimeout = setTimeout(() => playVerse(currentVerseIdx + 1, true), 500);
+          } else {
+            isPlaying = false;
+            playBtn.innerHTML = '▶︎';
+            updateStatusText(`✨ أتممت سورة ${surahs[currentSurah].name} ✨`);
+            progressFillBar.style.width = '100%';
+          }
+        };
+      }).catch(() => { updateStatusText('⚠️ يلزم تفاعل'); });
+    }
+  }
+
+  // ----- Init -----
+  function init() {
+    buildSelector();
+    selectSurah(101);
+    playBtn.addEventListener('click', (e) => { e.preventDefault(); togglePlayback(); });
+  }
+  init();
 </script>
 </body>
 </html>
